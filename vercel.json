@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "imageproxy.js", "use": "@vercel/node" },
+    { "src": "*.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)",
+        "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+        "Content-Security-Policy-Report-Only": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://generativelanguage.googleapis.com https://api.cloudinary.com https://res.cloudinary.com https://image.pollinations.ai; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+      },
+      "continue": true
+    },
+    { "src": "/api/image", "dest": "/imageproxy.js" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}
