@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Velorix AI — Face</title>
+  <style>
+    :root{--bg:#07060c;--card:rgba(24,20,40,.92);--border:rgba(167,139,250,.22);--p:#7c3aed;--p2:#a78bfa;--p3:#c4b5fd;--t:#f4f0ff;--mut:rgba(244,240,255,.55);--ok:#34d399;--danger:#f87171}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;
+      background-image:radial-gradient(ellipse 80% 50% at 10% -10%,rgba(124,58,237,.35),transparent 55%),radial-gradient(ellipse 60% 40% at 100% 0%,rgba(236,72,153,.12),transparent 50%)}
+    .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(7,6,12,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .top a.back{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--t);font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+    .top h1{flex:1;text-align:center;font-size:16px;font-weight:700;background:linear-gradient(90deg,#fff,var(--p3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .pill{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid var(--border);color:var(--p2);background:rgba(124,58,237,.15)}
+    .wrap{padding:14px 14px 110px;max-width:480px;margin:0 auto}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+    .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut);margin-bottom:10px}
+    .hint{font-size:12px;color:var(--mut);line-height:1.6}
+    .items{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+    .item{flex:0 0 74px;border-radius:12px;border:2px solid var(--border);background:#0e0b1c;overflow:hidden;cursor:pointer;position:relative}
+    .item.on{border-color:var(--p2)}
+    .item img{width:100%;height:92px;object-fit:cover;display:block;background:#1a1530}
+    .item span{display:block;font-size:10px;text-align:center;padding:3px 2px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .item i{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#052;font-size:11px;font-style:normal;font-weight:800;display:none;align-items:center;justify-content:center}
+    .item.done i{display:flex}
+    #cv{width:100%;border-radius:12px;background:#120e22;touch-action:none;display:block}
+    .step{margin:10px 0 2px;font-size:14px;font-weight:700;color:var(--p3);min-height:20px}
+    .row{display:flex;gap:8px;margin-top:10px}
+    .btn{flex:1;min-height:46px;border:none;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer;padding:10px}
+    .btn-main{background:linear-gradient(135deg,var(--p),#9333ea);color:#fff}
+    .btn-ghost{background:rgba(255,255,255,.06);color:var(--t);border:1px solid var(--border)}
+    .btn-ok{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
+    .btn:disabled{opacity:.4;cursor:not-allowed}
+    .msg{font-size:12px;margin-top:8px;min-height:16px;color:var(--ok);line-height:1.5}
+    .err{color:var(--danger)}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="back" href="video.html" title="Video">←</a>
+    <h1>Velorix · Face</h1>
+    <span class="pill" id="pill">0</span>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="lbl">फोटो चुनो</div>
+      <div class="items" id="items"></div>
+      <p class="hint" style="margin-top:10px">हर फोटो पर सिर्फ़ <b>3 टैप</b>: दोनों आँखों की पुतली और मुँह का बीच। इसके बाद वीडियो में पलक झपकेगी और <b>सिर्फ़ संवाद के वक़्त</b> मुँह हिलेगा। जिस फोटो में आँखें बंद हैं (रोना, प्रार्थना) उसे छोड़ दो।</p>
+    </div>
+
+    <div class="card">
+      <canvas id="cv" width="360" height="480"></canvas>
+      <div class="step" id="step">पहले कोई फोटो चुनो</div>
+      <div class="row">
+        <button class="btn btn-ghost" id="btnUndo" type="button" disabled>↶ पूर्ववत</button>
+        <button class="btn btn-ghost" id="btnTest" type="button" disabled>▶ टेस्ट</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-ok" id="btnSave" type="button" disabled>✓ सेव करो</button>
+        <button class="btn btn-ghost" id="btnSkip" type="button" disabled>इस फोटो में छोड़ो</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <a class="btn btn-main" href="video.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px">Video पर जाओ</a>
+  </div>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var S = { items: [], rigs: {}, cur: -1, img: null, pts: [], testing: false, raf: 0, F: null };
+
+  /* ---------- storage ---------- */
+  function idbOpen() {
+    return new Promise(function (res) {
+      try {
+        var rq = indexedDB.open("velorix", 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore("kv"); };
+        rq.onsuccess = function () { res(rq.result); };
+        rq.onerror = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+  }
+  function idbGet(key) {
+    return idbOpen().then(function (db) {
+      if (!db) return null;
+      return new Promise(function (res) {
+        try {
+          var g = db.transaction("kv", "readonly").objectStore("kv").get(key);
+          g.onsuccess = function () { res(g.result || null); };
+          g.onerror = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    });
+  }
+  function idbSet(key, val) {
+    return idbOpen().then(function (db) {
+      if (!db) return false;
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").put(val, key);
+          tx.oncomplete = function () { res(true); };
+          tx.onerror = function () { res(false); };
+          tx.onabort = function () { res(false); };
+        } catch (e) { res(false); }
+      });
+    });
+  }
+
+  /* ---------- face overlay (वीडियो वाला ही कोड) ---------- */
+  function sampleAvg(g, x, y, r) {
+    try {
+      var X = Math.max(0, Math.round(x - r)), Y = Math.max(0, Math.round(y - r));
+      var im = g.getImageData(X, Y, 2 * r + 1, 2 * r + 1).data, R = 0, G = 0, B = 0, n = 0;
+      for (var i = 0; i < im.length; i += 4) { if (im[i + 3] < 128) continue; R += im[i]; G += im[i + 1]; B += im[i + 2]; n++; }
+      return n ? [R / n, G / n, B / n] : null;
+    } catch (e) { return null; }
+  }
+  function medianRGB(list) {
+    list = list.filter(Boolean);
+    if (!list.length) return null;
+    return [0, 1, 2].map(function (k) {
+      var a = list.map(function (c) { return c[k]; }).sort(function (p, q) { return p - q; });
+      return a[a.length >> 1];
+    });
+  }
+  function makeFace(rig, w, h, g) {
+    var e1 = { x: rig.e1[0] * w, y: rig.e1[1] * h }, e2 = { x: rig.e2[0] * w, y: rig.e2[1] * h }, m = { x: rig.m[0] * w, y: rig.m[1] * h };
+    var d = Math.hypot(e2.x - e1.x, e2.y - e1.y);
+    if (!(d > 6)) return null;
+    var r = Math.max(2, Math.round(d * 0.03));
+    var skin = medianRGB([sampleAvg(g, e1.x, e1.y + d * 0.30, r), sampleAvg(g, e2.x, e2.y + d * 0.30, r), sampleAvg(g, (e1.x + e2.x) / 2, (e1.y + e2.y) / 2 + d * 0.12, r)]) || [200, 154, 120];
+    var lip = sampleAvg(g, m.x, m.y, r) || [150, 70, 70];
+    return { e: [e1, e2], m: m, d: d, skin: "rgb(" + skin.map(Math.round).join(",") + ")", lip: "rgb(" + lip.map(Math.round).join(",") + ")" };
+  }
+  function drawFace(ctx, F, blink, mouth) {
+    if (!F) return;
+    ctx.save();
+    if (blink > 0.02) {
+      F.e.forEach(function (p) {
+        var rx = F.d * 0.21, ry = Math.max(0.5, F.d * 0.115 * blink);
+        ctx.globalAlpha = 0.96; ctx.fillStyle = F.skin;
+        ctx.beginPath(); ctx.ellipse(p.x, p.y - F.d * 0.005, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.55; ctx.strokeStyle = "rgb(35,18,10)"; ctx.lineWidth = Math.max(1, F.d * 0.014);
+        ctx.beginPath(); ctx.ellipse(p.x, p.y - F.d * 0.005, rx, ry, 0, 0.08 * Math.PI, 0.92 * Math.PI); ctx.stroke();
+      });
+    }
+    if (mouth > 0.06) {
+      var mw = F.d * 0.36 * (0.7 + 0.3 * mouth), mh = F.d * 0.24 * mouth;
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.ellipse(F.m.x, F.m.y + mh * 0.2, mw / 2, Math.max(1, mh / 2), 0, 0, Math.PI * 2);
+      var gr = ctx.createLinearGradient(0, F.m.y - mh / 2, 0, F.m.y + mh);
+      gr.addColorStop(0, "#2a0a0c"); gr.addColorStop(1, "#5a1a20");
+      ctx.fillStyle = gr; ctx.fill();
+      ctx.lineWidth = Math.max(1, F.d * 0.03); ctx.strokeStyle = F.lip; ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ---------- UI ---------- */
+  var STEPS = ["1/3 · बायीं आँख की पुतली पर टैप करो", "2/3 · दायीं आँख की पुतली पर टैप करो", "3/3 · मुँह के बीच में टैप करो", "तैयार · ▶ टेस्ट दबाकर देखो, फिर सेव"];
+  function msg(t, bad) { var m = $("msg"); m.textContent = t || ""; m.className = "msg" + (bad ? " err" : ""); }
+
+  function buildItems(ho) {
+    var seen = {}, list = [];
+    function add(arr, kind) {
+      (arr || []).forEach(function (x) {
+        if (!x || !x.url || seen[x.url]) return;
+        seen[x.url] = 1; list.push({ url: x.url, label: (kind === "pose" ? "पोज़ · " : "") + (x.name || ""), kind: kind });
+      });
+    }
+    add(ho && ho.chars, "char"); add(ho && ho.poses, "pose");
+    return list;
+  }
+  function renderItems() {
+    var box = $("items"); box.innerHTML = "";
+    S.items.forEach(function (it, i) {
+      var d = document.createElement("div");
+      d.className = "item" + (i === S.cur ? " on" : "") + (S.rigs[it.url] ? " done" : "");
+      var im = document.createElement("img"); im.src = it.url; im.alt = "";
+      var sp = document.createElement("span"); sp.textContent = it.label;
+      var ck = document.createElement("i"); ck.textContent = "✓";
+      d.appendChild(im); d.appendChild(sp); d.appendChild(ck);
+      d.onclick = function () { select(i); };
+      box.appendChild(d);
+    });
+    var n = 0; S.items.forEach(function (it) { if (S.rigs[it.url]) n++; });
+    $("pill").textContent = n + "/" + S.items.length;
+  }
+
+  function stopTest() { S.testing = false; cancelAnimationFrame(S.raf); $("btnTest").textContent = "▶ टेस्ट"; draw(); }
+
+  function loadImage(url) {
+    return new Promise(function (res) {
+      var im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = function () { res({ img: im, cors: true }); };
+      im.onerror = function () {
+        var im2 = new Image();
+        im2.onload = function () { res({ img: im2, cors: false }); };
+        im2.onerror = function () { res(null); };
+        im2.src = url;
+      };
+      im.src = url;
+    });
+  }
+
+  async function select(i) {
+    stopTest();
+    S.cur = i; S.pts = []; S.F = null; msg("");
+    var it = S.items[i];
+    var r = await loadImage(it.url);
+    if (!r) { S.img = null; msg("फोटो खुली नहीं", true); renderItems(); return; }
+    S.img = r.img; S.cors = r.cors;
+    var rig = S.rigs[it.url];
+    if (rig) S.pts = [rig.e1.slice(), rig.e2.slice(), rig.m.slice()];
+    renderItems(); updateButtons(); draw();
+  }
+
+  function layout() {
+    var cv = $("cv"), cw = Math.min(cv.parentNode.clientWidth - 28, 420);
+    var iw = S.img ? (S.img.naturalWidth || S.img.width) : 3, ih = S.img ? (S.img.naturalHeight || S.img.height) : 4;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = cw + "px"; cv.style.height = Math.round(cw * ih / iw) + "px";
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(cw * ih / iw * dpr);
+    return { w: cv.width, h: cv.height, iw: iw, ih: ih };
+  }
+
+  function updateButtons() {
+    var n = S.pts.length;
+    $("step").textContent = S.img ? STEPS[Math.min(n, 3)] : "पहले कोई फोटो चुनो";
+    $("btnUndo").disabled = !n;
+    $("btnTest").disabled = n < 3;
+    $("btnSave").disabled = n < 3;
+    $("btnSkip").disabled = S.cur < 0;
+  }
+
+  /* offscreen at the image's own size (for skin colour sampling + the test overlay) */
+  function faceForTest() {
+    if (S.pts.length < 3 || !S.img) return null;
+    var iw = S.img.naturalWidth || S.img.width, ih = S.img.naturalHeight || S.img.height;
+    var sc = Math.min(1, 900 / iw), w = Math.round(iw * sc), h = Math.round(ih * sc);
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var g = c.getContext("2d"); g.drawImage(S.img, 0, 0, w, h);
+    var rig = sortedRig();
+    var F = makeFace(rig, w, h, g);
+    if (F) F.scale = sc;
+    return { F: F, w: w, h: h };
+  }
+  function sortedRig() {
+    var a = S.pts[0], b = S.pts[1];
+    var e1 = a[0] <= b[0] ? a : b, e2 = a[0] <= b[0] ? b : a;
+    return { e1: e1, e2: e2, m: S.pts[2] };
+  }
+
+  function draw(tms) {
+    var cv = $("cv"), g = cv.getContext("2d"), L = layout();
+    g.clearRect(0, 0, L.w, L.h);
+    if (!S.img) { return; }
+    g.drawImage(S.img, 0, 0, L.w, L.h);
+    if (S.testing && S.T && S.T.F) {
+      var k = L.w / S.T.w, t = (tms || 0) / 1000;
+      var ph = t % 3.0, blink = ph < 0.16 ? Math.sin(ph / 0.16 * Math.PI) : 0;
+      var talk = (t % 6.0) < 3.4 ? Math.max(0, Math.sin(t * 9) * 0.5 + Math.sin(t * 5.3) * 0.5) : 0;
+      g.save(); g.scale(k, k); drawFace(g, S.T.F, blink, talk); g.restore();
+      return;
+    }
+    var labels = ["बायीं आँख", "दायीं आँख", "मुँह"];
+    S.pts.forEach(function (p, i) {
+      var x = p[0] * L.w, y = p[1] * L.h;
+      g.beginPath(); g.arc(x, y, Math.max(6, L.w * 0.016), 0, Math.PI * 2);
+      g.fillStyle = i < 2 ? "rgba(124,249,255,.85)" : "rgba(255,138,92,.9)"; g.fill();
+      g.lineWidth = 2; g.strokeStyle = "#fff"; g.stroke();
+    });
+  }
+
+  function loop(t) { if (!S.testing) return; draw(t); S.raf = requestAnimationFrame(loop); }
+
+  $("cv").addEventListener("pointerdown", function (ev) {
+    if (!S.img || S.testing || S.pts.length >= 3) return;
+    ev.preventDefault();
+    var r = $("cv").getBoundingClientRect();
+    S.pts.push([Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height))]);
+    updateButtons(); draw();
+  });
+  $("btnUndo").onclick = function () { stopTest(); S.pts.pop(); updateButtons(); draw(); };
+  $("btnTest").onclick = function () {
+    if (S.testing) { stopTest(); return; }
+    var T = faceForTest();
+    if (!T || !T.F) { msg("दोनों आँखें बहुत पास हैं · फिर से टैप करो", true); return; }
+    S.T = T; S.testing = true; $("btnTest").textContent = "■ रोको";
+    S.raf = requestAnimationFrame(loop);
+  };
+  $("btnSave").onclick = async function () {
+    if (S.pts.length < 3 || S.cur < 0) return;
+    var it = S.items[S.cur];
+    S.rigs[it.url] = sortedRig();
+    var ok = await idbSet("VX_FACE_RIG", S.rigs);
+    msg(ok ? "सेव हो गया ✓" : "सेव नहीं हो पाया (browser storage)", !ok);
+    renderItems();
+    if (ok && S.cur < S.items.length - 1) { setTimeout(function () { select(S.cur + 1); }, 450); }
+  };
+  $("btnSkip").onclick = async function () {
+    if (S.cur < 0) return;
+    stopTest();
+    delete S.rigs[S.items[S.cur].url];
+    await idbSet("VX_FACE_RIG", S.rigs);
+    S.pts = []; msg("इस फोटो में चेहरे का हिलना नहीं लगेगा");
+    renderItems(); updateButtons(); draw();
+  };
+  window.addEventListener("resize", function () { if (!S.testing) draw(); });
+
+  (async function () {
+    var ho = await idbGet("VX_HANDOFF");
+    if (!ho) {
+      var lc = [], lp = [];
+      try { lc = JSON.parse(localStorage.getItem("VX_CHARS") || "[]"); lp = JSON.parse(localStorage.getItem("VX_POSES") || "[]"); } catch (e) {}
+      ho = { chars: lc, poses: lp };
+    }
+    S.items = buildItems(ho);
+    S.rigs = (await idbGet("VX_FACE_RIG")) || {};
+    renderItems();
+    if (!S.items.length) { $("step").textContent = "पहले Create में कैरेक्टर की फोटो लगाकर Continue दबाओ"; return; }
+    select(0);
+  })();
+
+  window.__f = { makeFace: makeFace, drawFace: drawFace, S: S };
+})();
+</script>
+</body>
+</html>
