@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Promo · Velorix AI</title>
+<style>
+:root {
+  --bg: #0d0a14;
+  --card: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.09);
+  --p: #a855f7;
+  --p2: #7c3aed;
+  --p3: #c084fc;
+  --text: #fff;
+  --muted: #a1a1aa;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; padding-bottom: 80px; overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(168,85,247,0.25), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(124,58,237,0.12), transparent 50%);
+}
+.header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 20px 10px;
+}
+.logo { font-size:18px; font-weight:700; background:linear-gradient(90deg,#fff,var(--p3)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.header-avatar {
+  width:36px; height:36px; border-radius:50%;
+  background:linear-gradient(135deg,var(--p),var(--p2));
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:14px;
+}
+
+/* Main Coming Soon Content */
+.coming-wrap {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:70vh; padding:20px 24px; text-align:center;
+}
+.icon-circle {
+  width:110px; height:110px; border-radius:50%;
+  background:linear-gradient(135deg, rgba(168,85,247,0.25), rgba(124,58,237,0.15));
+  border:1px solid rgba(168,85,247,0.35);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:28px;
+  box-shadow:0 0 40px rgba(168,85,247,0.2);
+  position:relative;
+}
+.icon-circle::after {
+  content:'';
+  position:absolute; inset:-8px; border-radius:50%;
+  border:1px dashed rgba(168,85,247,0.3);
+  animation:spin 12s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+.icon-circle span { font-size:42px; }
+
+.coming-title {
+  font-size:26px; font-weight:800; margin-bottom:10px;
+  background:linear-gradient(90deg,#fff,var(--p3));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.coming-sub {
+  font-size:15px; color:var(--muted); line-height:1.6;
+  max-width:300px; margin-bottom:32px;
+}
+.badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(168,85,247,0.15);
+  border:1px solid rgba(168,85,247,0.35);
+  color:var(--p3); font-size:13px; font-weight:600;
+  padding:10px 20px; border-radius:999px;
+}
+.badge .dot {
+  width:8px; height:8px; border-radius:50%;
+  background:#34d399; box-shadow:0 0 10px #34d399;
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(0.85); }
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0; height:64px;
+  background:rgba(13,10,20,0.97); backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);
+  display:flex; justify-content:space-around; align-items:center;
+  z-index:100; padding-bottom:env(safe-area-inset-bottom);
+}
+.nav-item {
+  display:flex; flex-direction:column; align-items:center;
+  gap:3px; font-size:10px; color:var(--muted); cursor:pointer;
+  text-decoration:none;
+}
+.nav-item.active { color:var(--p); }
+.nav-icon { font-size:21px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Velorix AI</div>
+  <div class="header-avatar">V</div>
+</div>
+
+<div class="coming-wrap">
+  <div class="icon-circle">
+    <span>🚀</span>
+  </div>
+  <h1 class="coming-title">Coming Soon</h1>
+  <p class="coming-sub">
+    Promo features, special offers और exclusive rewards जल्द आ रहे हैं। तैयार रहो!
+  </p>
+  <div class="badge">
+    <span class="dot"></span>
+    Available Soon
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <a href="home_live.html" class="nav-item">
+    <div class="nav-icon">🏠</div>
+    <span>Home</span>
+  </a>
+  <a href="promo.html" class="nav-item active">
+    <div class="nav-icon">📢</div>
+    <span>Promo</span>
+  </a>
+  <a href="#" class="nav-item">
+    <div class="nav-icon">😊</div>
+    <span>Memes</span>
+  </a>
+  <a href="share.html" class="nav-item">
+    <div class="nav-icon">🔗</div>
+    <span>Share</span>
+  </a>
+  <a href="#" class="nav-item">
+    <div class="nav-icon">👤</div>
+    <span>Profile</span>
+  </a>
+</nav>
+
+</body>
+</html>
