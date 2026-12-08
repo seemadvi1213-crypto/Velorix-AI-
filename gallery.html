@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Velorix AI — My Gallery</title>
+  <style>
+    :root{--bg:#07060c;--t:#f4f0ff;--mut:rgba(244,240,255,.58);--b:rgba(255,255,255,.12);--p:#7c3aed;--p2:#a78bfa;--pink:#ec4899;--cy:#22d3ee}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;
+      background-image:radial-gradient(ellipse 70% 40% at 0% -5%,rgba(124,58,237,.35),transparent 60%),radial-gradient(ellipse 60% 40% at 100% 0%,rgba(236,72,153,.14),transparent 55%)}
+    .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;background:rgba(7,6,12,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--b)}
+    .back{width:40px;height:40px;border-radius:13px;border:1px solid var(--b);background:rgba(255,255,255,.06);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+    .top h1{font-size:18px;font-weight:800;letter-spacing:.2px;background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .wrap{padding:16px 16px 60px;max-width:520px;margin:0 auto}
+    /* hero cards */
+    .hero{position:relative;height:178px;border-radius:26px;overflow:hidden;margin-bottom:14px;border:1px solid var(--b);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;
+      box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .25s ease}
+    .hero:active{transform:scale(.985)}
+    .hero.on{outline:2px solid rgba(196,181,253,.8)}
+    .hero .art{position:absolute;inset:0}
+    .hero .blob{position:absolute;border-radius:50%;filter:blur(38px);animation:fl 10s ease-in-out infinite}
+    .h1 .art{background:linear-gradient(135deg,#1b1147,#3b1f8f 55%,#0e2a5c)}
+    .h1 .b1{width:190px;height:190px;background:#7c3aed;top:-50px;right:-30px;opacity:.85}
+    .h1 .b2{width:150px;height:150px;background:#22d3ee;bottom:-50px;left:40px;opacity:.55;animation-delay:-4s}
+    .h1 .b3{width:110px;height:110px;background:#ec4899;top:30px;left:-30px;opacity:.5;animation-delay:-7s}
+    .h2 .art{background:linear-gradient(135deg,#3a0f44,#8b1d6b 55%,#2a1160)}
+    .h2 .b1{width:200px;height:200px;background:#ec4899;top:-60px;left:-20px;opacity:.8}
+    .h2 .b2{width:160px;height:160px;background:#f59e0b;bottom:-60px;right:10px;opacity:.5;animation-delay:-3s}
+    .h2 .b3{width:120px;height:120px;background:#7c3aed;top:20px;right:-30px;opacity:.7;animation-delay:-6s}
+    @keyframes fl{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-22px) scale(1.08)}}
+    .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55))}
+    .hero .ic{position:absolute;top:18px;left:20px;width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+    .hero .cnt{position:absolute;top:20px;right:20px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+    .hero h2{position:relative;font-size:23px;font-weight:800}
+    .hero p{position:relative;font-size:13px;color:rgba(255,255,255,.78);margin-top:3px}
+    /* lists */
+    .sec-t{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut);margin:20px 2px 10px}
+    .empty{padding:34px 18px;text-align:center;border-radius:22px;border:1px dashed rgba(255,255,255,.18);color:var(--mut);font-size:14px;line-height:1.7}
+    .item{display:flex;gap:12px;padding:12px;border-radius:20px;margin-bottom:10px;background:rgba(255,255,255,.05);border:1px solid var(--b)}
+    .th{flex:0 0 74px;height:118px;border-radius:14px;background:#171230 center/cover no-repeat;position:relative;overflow:hidden;cursor:pointer}
+    .th i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;background:rgba(0,0,0,.28)}
+    .meta{flex:1;min-width:0;display:flex;flex-direction:column}
+    .meta b{font-size:14px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .meta small{font-size:12px;color:var(--mut);margin-top:4px}
+    .tag{align-self:flex-start;margin-top:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;color:#fde68a;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.3)}
+    .acts{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+    .btn{flex:1;min-height:38px;border:none;border-radius:12px;font-size:12px;font-weight:700;color:#fff;cursor:pointer;background:rgba(255,255,255,.09);border:1px solid var(--b)}
+    .btn.main{background:linear-gradient(135deg,var(--p),#9333ea);border-color:transparent}
+    .btn.del{flex:0 0 40px}
+    .story{padding:14px;border-radius:22px;margin-bottom:12px;background:rgba(255,255,255,.05);border:1px solid var(--b)}
+    .story h3{font-size:15px;margin-bottom:4px}
+    .story small{font-size:12px;color:var(--mut)}
+    .parts{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:4px}
+    .pt{flex:0 0 66px}
+    .pt .th{flex:none;width:66px;height:104px}
+    .pt span{display:block;text-align:center;font-size:11px;color:var(--mut);margin-top:4px}
+    .pt button{width:100%;margin-top:4px;min-height:30px;font-size:11px;border-radius:10px;border:1px solid var(--b);background:rgba(255,255,255,.08);color:#fff}
+    .soon{font-size:11px;color:var(--mut);margin-top:8px;line-height:1.6}
+    .photos{display:flex;align-items:center;gap:10px;margin-top:22px;padding:14px 16px;border-radius:18px;border:1px solid var(--b);background:rgba(255,255,255,.04);color:var(--t);text-decoration:none;font-size:14px;font-weight:600}
+    /* player */
+    #pl{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column}
+    #pl.on{display:flex}
+    #pl .bar{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;color:#fff;font-size:14px;font-weight:700;z-index:2}
+    #pl .x{width:40px;height:40px;border-radius:13px;border:1px solid var(--b);background:rgba(255,255,255,.1);color:#fff;font-size:18px}
+    #pl .stage{position:relative;flex:1}
+    #pl video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  </style>
+</head>
+<body>
+  <div class="top"><a class="back" href="home.html" title="Home">←</a><h1>My Gallery</h1></div>
+  <div class="wrap">
+    <div class="hero h1" id="heroV">
+      <div class="art"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div><div class="shade"></div>
+      <div class="ic">🎬</div><div class="cnt" id="cntV">0</div>
+      <h2>Videos</h2><p>नॉर्मल वीडियो · 2 घंटे तक यहीं रहती हैं</p>
+    </div>
+    <div class="hero h2" id="heroS">
+      <div class="art"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div><div class="shade"></div>
+      <div class="ic">📚</div><div class="cnt" id="cntS">0</div>
+      <h2>Full Stories</h2><p>पार्ट्स में लंबी कहानियाँ · लगातार चलती हैं</p>
+    </div>
+
+    <div id="list"></div>
+    <a class="photos" href="home.html#photos"><span style="font-size:20px">📷</span> फोटो गैलरी (कैरेक्टर / background)</a>
+  </div>
+
+  <div id="pl">
+    <div class="bar"><span id="plT"></span><button class="x" id="plX" type="button">✕</button></div>
+    <div class="stage"><video id="vA" playsinline controls></video><video id="vB" playsinline controls style="visibility:hidden"></video></div>
+  </div>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var S = { vids: [], view: "videos", urls: [] };
+
+  /* ---------- storage (वही velorix / kv) ---------- */
+  function openDb() {
+    return new Promise(function (res) {
+      try {
+        var rq = indexedDB.open("velorix", 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore("kv"); };
+        rq.onsuccess = function () { res(rq.result); };
+        rq.onerror = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+  }
+  function op(mode, fn) {
+    return openDb().then(function (db) {
+      if (!db) return null;
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction("kv", mode), st = tx.objectStore("kv"), r = fn(st);
+          tx.oncomplete = function () { res(r && r.result !== undefined ? r.result : true); };
+          tx.onerror = function () { res(null); };
+          tx.onabort = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    });
+  }
+  function dbGet(k) { return op("readonly", function (st) { return st.get(k); }); }
+  function dbSet(k, v) { return op("readwrite", function (st) { return st.put(v, k); }); }
+  function dbDel(k) { return op("readwrite", function (st) { return st.delete(k); }); }
+
+  /* ---------- load + 2 घंटे की सफ़ाई ---------- */
+  async function load() {
+    var list = (await dbGet("VX_VIDS")) || [], now = Date.now(), keep = [], changed = false;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].expiresAt && list[i].expiresAt < now) { await dbDel("VX_VID:" + list[i].id); changed = true; }
+      else keep.push(list[i]);
+    }
+    if (changed) await dbSet("VX_VIDS", keep);
+    S.vids = keep.sort(function (a, b) { return b.createdAt - a.createdAt; });
+  }
+
+  function leftText(ms) {
+    var m = Math.max(0, Math.round(ms / 60000));
+    return m >= 60 ? Math.floor(m / 60) + " घंटा " + (m % 60) + " मिनट बाकी" : m + " मिनट बाकी";
+  }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function thumb(m, cls) {
+    var t = el("div", cls || "th");
+    if (m.thumb) t.style.backgroundImage = "url(" + m.thumb + ")";
+    t.appendChild(el("i", "", "▶"));
+    return t;
+  }
+
+  /* ---------- actions ---------- */
+  async function download(m) {
+    var blob = await dbGet("VX_VID:" + m.id);
+    if (!blob) { alert("वीडियो नहीं मिली"); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "velorix-" + (m.kind === "part" ? "part" + m.partNo + "-" : "") + m.id + (m.ext || ".webm");
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  async function removeOne(m) {
+    if (!confirm("इसे हटाएँ?")) return;
+    await dbDel("VX_VID:" + m.id);
+    S.vids = S.vids.filter(function (x) { return x.id !== m.id; });
+    await dbSet("VX_VIDS", S.vids);
+    render();
+  }
+  async function removeStory(sid) {
+    if (!confirm("पूरी कहानी के सारे पार्ट हटाएँ?")) return;
+    var rest = [];
+    for (var i = 0; i < S.vids.length; i++) {
+      if (S.vids[i].storyId === sid) await dbDel("VX_VID:" + S.vids[i].id); else rest.push(S.vids[i]);
+    }
+    S.vids = rest; await dbSet("VX_VIDS", rest); render();
+  }
+
+  /* ---------- player: अगला पार्ट पहले से तैयार, ताकि बीच में रुकावट कम हो ---------- */
+  var P = { items: [], i: 0, cur: null, nxt: null, title: "" };
+  function revokeAll() { S.urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); S.urls = []; }
+  async function urlFor(m) {
+    var blob = await dbGet("VX_VID:" + m.id);
+    if (!blob) return "";
+    var u = URL.createObjectURL(blob); S.urls.push(u); return u;
+  }
+  async function playList(items, title) {
+    if (!items.length) return;
+    P.items = items; P.i = 0; P.title = title || "";
+    P.cur = $("vA"); P.nxt = $("vB");
+    $("pl").classList.add("on");
+    P.cur.style.visibility = "visible"; P.nxt.style.visibility = "hidden";
+    await startPart(0);
+  }
+  async function startPart(i) {
+    P.i = i;
+    $("plT").textContent = P.title + (P.items.length > 1 ? "  ·  पार्ट " + (i + 1) + "/" + P.items.length : "");
+    if (!P.cur.src || P.cur.dataset.idx !== String(i)) { P.cur.src = await urlFor(P.items[i]); P.cur.dataset.idx = String(i); }
+    P.cur.onended = advance;
+    try { await P.cur.play(); } catch (e) {}
+    if (i + 1 < P.items.length) {
+      P.nxt.src = await urlFor(P.items[i + 1]); P.nxt.dataset.idx = String(i + 1); P.nxt.load();
+    }
+  }
+  function advance() {
+    if (P.i + 1 >= P.items.length) return;
+    var old = P.cur; P.cur = P.nxt; P.nxt = old;
+    P.cur.style.visibility = "visible"; old.style.visibility = "hidden"; old.pause();
+    P.i += 1;
+    $("plT").textContent = P.title + "  ·  पार्ट " + (P.i + 1) + "/" + P.items.length;
+    P.cur.onended = advance;
+    P.cur.play().catch(function () {});
+    if (P.i + 1 < P.items.length) {
+      urlFor(P.items[P.i + 1]).then(function (u) { P.nxt.src = u; P.nxt.dataset.idx = String(P.i + 1); P.nxt.load(); });
+    }
+  }
+  function closePlayer() {
+    $("pl").classList.remove("on");
+    [$("vA"), $("vB")].forEach(function (v) { v.pause(); v.removeAttribute("src"); v.load(); });
+    revokeAll();
+  }
+  $("plX").onclick = closePlayer;
+
+  /* ---------- render ---------- */
+  function render() {
+    var vids = S.vids.filter(function (m) { return m.kind !== "part"; });
+    var storyMap = {}, order = [];
+    S.vids.forEach(function (m) {
+      if (m.kind !== "part") return;
+      if (!storyMap[m.storyId]) { storyMap[m.storyId] = []; order.push(m.storyId); }
+      storyMap[m.storyId].push(m);
+    });
+    $("cntV").textContent = vids.length;
+    $("cntS").textContent = order.length;
+    $("heroV").classList.toggle("on", S.view === "videos");
+    $("heroS").classList.toggle("on", S.view === "stories");
+    var box = $("list"); box.innerHTML = "";
+
+    if (S.view === "videos") {
+      box.appendChild(el("div", "sec-t", "VIDEOS"));
+      if (!vids.length) { box.appendChild(el("div", "empty", "अभी कोई वीडियो नहीं।\nहोम से नई कहानी बनाओ, वो यहाँ 2 घंटे तक रहेगी।")); return; }
+      vids.forEach(function (m) {
+        var it = el("div", "item");
+        var th = thumb(m); th.onclick = function () { playList([m], m.title); };
+        it.appendChild(th);
+        var me = el("div", "meta");
+        me.appendChild(el("b", "", m.title));
+        me.appendChild(el("small", "", m.sec + " सेकंड · " + Math.round((m.size || 0) / 1024 / 1024 * 10) / 10 + " MB"));
+        me.appendChild(el("span", "tag", "⏳ " + leftText((m.expiresAt || 0) - Date.now())));
+        var ac = el("div", "acts");
+        var b1 = el("button", "btn main", "▶ चलाओ"); b1.onclick = function () { playList([m], m.title); };
+        var b2 = el("button", "btn", "↓ डाउनलोड"); b2.onclick = function () { download(m); };
+        var b3 = el("button", "btn del", "🗑"); b3.onclick = function () { removeOne(m); };
+        ac.appendChild(b1); ac.appendChild(b2); ac.appendChild(b3); me.appendChild(ac);
+        it.appendChild(me); box.appendChild(it);
+      });
+    } else {
+      box.appendChild(el("div", "sec-t", "FULL STORIES"));
+      if (!order.length) { box.appendChild(el("div", "empty", "अभी कोई पार्ट्स वाली कहानी नहीं।\nहोम में Full Story Video से शुरू करो।")); return; }
+      order.forEach(function (sid) {
+        var parts = storyMap[sid].sort(function (a, b) { return a.partNo - b.partNo; });
+        var total = parts[0].totalParts || parts.length;
+        var card = el("div", "story");
+        card.appendChild(el("h3", "", parts[0].title));
+        card.appendChild(el("small", "", parts.length + "/" + total + " पार्ट तैयार" + (parts.length < total ? " · बाकी पार्ट बनने बाकी" : " · पूरी कहानी तैयार ✓")));
+        var row = el("div", "parts");
+        parts.forEach(function (m) {
+          var pt = el("div", "pt");
+          var th = thumb(m, "th"); th.onclick = function () { playList([m], m.title + " · पार्ट " + m.partNo); };
+          pt.appendChild(th);
+          pt.appendChild(el("span", "", "पार्ट " + m.partNo));
+          var d = el("button", "", "↓"); d.onclick = function () { download(m); };
+          pt.appendChild(d); row.appendChild(pt);
+        });
+        card.appendChild(row);
+        var ac = el("div", "acts");
+        var b1 = el("button", "btn main", "▶ पूरी कहानी चलाओ"); b1.onclick = function () { playList(parts, parts[0].title); };
+        var b3 = el("button", "btn del", "🗑"); b3.onclick = function () { removeStory(sid); };
+        ac.appendChild(b1); ac.appendChild(b3); card.appendChild(ac);
+        card.appendChild(el("div", "soon", "सारे पार्ट बिना रुके चलते हैं; हर पार्ट अलग डाउनलोड होता है। एक ही फ़ाइल में जोड़ना जल्द आ रहा है।"));
+        box.appendChild(card);
+      });
+    }
+  }
+
+  $("heroV").onclick = function () { S.view = "videos"; render(); $("list").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  $("heroS").onclick = function () { S.view = "stories"; render(); $("list").scrollIntoView({ behavior: "smooth", block: "start" }); };
+
+  (async function () {
+    if (location.hash === "#parts") S.view = "stories";
+    await load();
+    render();
+    setInterval(function () { if (S.view === "videos" && !$("pl").classList.contains("on")) render(); }, 60000);
+  })();
+
+  window.__g = { S: S, load: load, render: render };
+})();
+</script>
+</body>
+</html>
