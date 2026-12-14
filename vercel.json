@@ -1,0 +1,4 @@
+{
+  "crons": [ { "path": "/api/notify", "schedule": "30 12 * * *" } ],
+  "functions": { "api/ai.js": { "maxDuration": 60 } }
+}
