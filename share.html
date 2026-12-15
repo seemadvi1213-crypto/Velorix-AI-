@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<script src="guard.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a14">
+<title>Share · Velorix AI</title>
+<style>
+:root{--bg:#0d0a14;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.09);--p:#a855f7;--p2:#7c3aed;--text:#fff;--muted:#a1a1aa}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(86px + env(safe-area-inset-bottom));overflow-x:hidden}
+.header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px}
+.logo-wrap{display:flex;align-items:center;gap:8px}
+.logo-mark{width:32px;height:32px;flex-shrink:0}
+.logo-text{font-size:18px;font-weight:700;background:linear-gradient(135deg,#e9d5ff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:pointer}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:rgba(13,10,20,.97);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:100;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);cursor:pointer;min-width:56px;flex:1}
+.nav-item.active{color:var(--p)}
+.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active svg{stroke:var(--p)}
+
+.page-title{padding:8px 18px 2px}
+.page-title h1{font-size:26px;font-weight:800;letter-spacing:.2px}
+.page-title p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.hero{margin:16px 16px 0;border-radius:26px;padding:22px 18px 20px;text-align:center;position:relative;overflow:hidden;border:1px solid var(--border);
+  background:radial-gradient(120% 100% at 50% 0%,#3b1a6e 0%,#1b1033 55%,#140d24 100%)}
+.hero::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:#7c3aed;filter:blur(60px);opacity:.5;left:50%;top:-80px;transform:translateX(-50%)}
+.hero-logo{position:relative;width:66px;height:66px;margin:0 auto 10px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(124,58,237,.45)}
+.hero-logo svg{width:40px;height:40px}
+.hero h2{position:relative;font-size:19px;font-weight:800;line-height:1.35}
+.hero p{position:relative;font-size:13px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.6}
+.pills{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.pill{font-size:11px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);color:#e9d5ff}
+.lbl{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;padding:22px 18px 8px}
+.linkbox{margin:0 16px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-radius:16px;background:var(--card);border:1px solid var(--border)}
+.linkbox .url{flex:1;min-width:0;font-size:14px;color:#e9d5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all}
+.copybtn{flex-shrink:0;height:40px;padding:0 14px;border-radius:12px;border:none;font-weight:700;font-size:13px;color:#fff;background:rgba(168,85,247,.28);cursor:pointer;display:flex;align-items:center;gap:6px}
+.copybtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share-main{margin:14px 16px 0;width:calc(100% - 32px);height:54px;border:none;border-radius:18px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 14px 34px rgba(124,58,237,.45)}
+.share-main svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share-main:active,.copybtn:active,.q:active{transform:scale(.97)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px;margin-top:12px}
+.q{height:48px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.q b{width:9px;height:9px;border-radius:50%;display:inline-block}
+.hint{text-align:center;font-size:12px;color:var(--muted);padding:14px 24px 0;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1f1530;border:1px solid rgba(168,85,247,.5);color:#fff;padding:11px 18px;border-radius:14px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:200;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-wrap">
+    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#a855f7"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs>
+      <path d="M10 12 L32 54 L54 12 L42 12 L32 38 L22 12 Z" fill="url(#vg)"/>
+      <path d="M44 8 L47.2 14.5 L54 16 L48.5 20.2 L50.2 27 L44 23.5 L37.8 27 L39.5 20.2 L34 16 L40.8 14.5 Z" fill="#f5e1ff"/>
+    </svg>
+    <div class="logo-text">Velorix AI</div>
+  </div>
+  <div class="header-avatar" id="headerAv" onclick="location.href='home.html#profile'">V</div>
+</div>
+
+
+<div class="page-title">
+  <h1>Share</h1>
+  <p>Velorix AI दोस्तों और परिवार के साथ शेयर करो</p>
+</div>
+
+<div class="hero">
+  <div class="hero-logo">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="vg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#a855f7"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs>
+      <path d="M10 12 L32 54 L54 12 L42 12 L32 38 L22 12 Z" fill="url(#vg2)"/>
+      <path d="M44 8 L47.2 14.5 L54 16 L48.5 20.2 L50.2 27 L44 23.5 L37.8 27 L39.5 20.2 L34 16 L40.8 14.5 Z" fill="#f5e1ff"/>
+    </svg>
+  </div>
+  <h2>कहानी लिखो, AI से वीडियो बनाओ</h2>
+  <p>जिसे भेजोगे, वो लिंक दबाते ही सीधे हमारी वेबसाइट पर पहुँचेगा।</p>
+  <div class="pills"><span class="pill">🎬 Text to Video</span><span class="pill">📖 Full Story</span><span class="pill">🗣 आवाज़</span></div>
+</div>
+
+<div class="lbl">आपका लिंक</div>
+<div class="linkbox">
+  <div class="url" id="linkText"></div>
+  <button class="copybtn" id="btnCopy" type="button">
+    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copy
+  </button>
+</div>
+
+<button class="share-main" id="btnShare" type="button">
+  <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+  Share
+</button>
+
+<div class="quick">
+  <button class="q" id="qWa" type="button"><b style="background:#25d366"></b>WhatsApp</button>
+  <button class="q" id="qFb" type="button"><b style="background:#1877f2"></b>Facebook</button>
+  <button class="q" id="qTg" type="button"><b style="background:#2aabee"></b>Telegram</button>
+</div>
+<div class="hint">Share दबाते ही फ़ोन की सारी शेयर ऐप्स खुल जाएँगी।</div>
+<div class="toast" id="toast"></div>
+
+
+<div class="bottom-nav">
+  <div class="nav-item" onclick="location.href='home.html'">
+    <svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
+    <div>Home</div>
+  </div>
+  <div class="nav-item " onclick="location.href='promo.html'">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M12 5a7 7 0 0 1 7 7"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 8a4 4 0 0 1 4 4" stroke="#f43f5e"/></svg>
+    <div>Promo</div>
+  </div>
+  <div class="nav-item active" onclick="location.href='share.html'">
+    <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1.1l2.8-2.8a5 5 0 0 0-7.1-7.1L11.5 4.5"/><path d="M14 11a5 5 0 0 0-7.1-.1L4.1 13.7a5 5 0 0 0 7.1 7.1L12.5 19.5"/></svg>
+    <div>Share</div>
+  </div>
+  <div class="nav-item" onclick="location.href='home.html#profile'">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5"/></svg>
+    <div>Profile</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  try {
+    var n = localStorage.getItem("velorix_username") || localStorage.getItem("VX_NAME") || "";
+    var el = document.getElementById("headerAv");
+    if (n && el) el.textContent = n.trim().charAt(0).toUpperCase();
+  } catch (e) {}
+})();
+
+(function () {
+  var LINK = (location.origin && location.origin !== "null") ? location.origin + "/" : location.href.replace(/[^\/]*$/, "");
+  var TEXT = "Velorix AI: अपनी कहानी से AI वीडियो बनाओ! 🎬 यहाँ ट्राई करो:";
+  document.getElementById("linkText").textContent = LINK;
+  var tt;
+  function toast(m) {
+    var t = document.getElementById("toast");
+    t.textContent = m; t.classList.add("on");
+    clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("on"); }, 2200);
+  }
+  function copy() {
+    function fallback() {
+      try {
+        var a = document.createElement("textarea");
+        a.value = LINK; a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.focus(); a.select();
+        var ok = document.execCommand("copy"); a.remove();
+        toast(ok ? "लिंक कॉपी हो गई ✓" : "लिंक दबाकर रखो और कॉपी करो");
+      } catch (e) { toast("लिंक दबाकर रखो और कॉपी करो"); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(LINK).then(function () { toast("लिंक कॉपी हो गई ✓"); }, fallback);
+    } else fallback();
+  }
+  function share() {
+    if (navigator.share) {
+      navigator.share({ title: "Velorix AI", text: TEXT, url: LINK }).catch(function (e) {
+        if (e && e.name === "AbortError") return;
+        copy();
+      });
+    } else { copy(); }
+  }
+  function open(u) { window.open(u, "_blank", "noopener"); }
+  var enc = encodeURIComponent;
+  document.getElementById("btnCopy").onclick = copy;
+  document.getElementById("btnShare").onclick = share;
+  document.getElementById("qWa").onclick = function () { open("https://wa.me/?text=" + enc(TEXT + " " + LINK)); };
+  document.getElementById("qFb").onclick = function () { open("https://www.facebook.com/sharer/sharer.php?u=" + enc(LINK)); };
+  document.getElementById("qTg").onclick = function () { open("https://t.me/share/url?url=" + enc(LINK) + "&text=" + enc(TEXT)); };
+})();
+
+</script>
+</body>
+</html>
