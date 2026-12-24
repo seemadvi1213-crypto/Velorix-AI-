@@ -1,6 +1,6 @@
 /* फ़ोन नोटिफ़िकेशन: अनुमति लेना और token सेव करना (home.html) */
 (function () {
-  var VAPID = "PASTE_VAPID_PUBLIC_KEY"; /* <-- Firebase की public key यहाँ डालें */
+  var VAPID = "BIAiY5bVqLrgIFvkL_pm0EVeyeD8xdk31h8qd2WhM0lRKstVFbKcsHqXaVN2W1Ug32puJpeo9PLcVpS8d9O5wdk"; /* <-- Firebase की public key यहाँ डालें */
   var SDK = "https://www.gstatic.com/firebasejs/10.14.1/firebase-";
   var CFG = { apiKey: "AIzaSyBwFnbJoKUIDSmyl96EewCGMXg2oVnXot4", authDomain: "best-47108.firebaseapp.com", projectId: "best-47108", messagingSenderId: "995954423710", appId: "1:995954423710:web:9b3458af61b99e6fb6088f" };
   function load(n) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = SDK + n + "-compat.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
